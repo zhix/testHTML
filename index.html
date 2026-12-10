@@ -1,81 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><Your Name></title>
-    <style>
-        body {
-            margin: 0;
-            font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-            background: #0f172a;
-            color: #f1f5f9;
-            display: flex;
-            justify-content: center;
-            padding: 48px 16px;
-        }
-
-        main {
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 2rem;
-            margin-bottom: 8px;
-        }
-
-        .tagline {
-            color: #94a3b8;
-            margin-top: 0;
-            margin-bottom: 32px;
-        }
-
-        .card {
-            display: block;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 16px;
-            text-decoration: none;
-            color: #f1f5f9;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
-            border-color: #38bdf8;
-        }
-
-        .card h2 {
-            margin: 0 0 4px;
-            font-size: 1.1rem;
-            color: #38bdf8;
-        }
-
-        .card p {
-            margin: 0;
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whiskers & Paws | Cat Adoption Shelter & Course</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <main>
-        <h1><Your Name></h1>
-        <p class="tagline"><One current line: what you are building or learning right now.></p>
 
-        <a class="card" href="https://github.com/<your-username>">
-            <h2>GitHub Profile</h2>
-            <p>See who I am and what I am working on.</p>
-        </a>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#catalogue" class="brand-logo">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">Whiskers & Paws</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalogue" class="nav-link active">Available Cats</a>
+        <a href="#about" class="nav-link">About Shelter</a>
+        <a href="#contact" class="nav-link">Contact Organizer</a>
+        <button id="openAdminBtn" class="btn btn-outline-admin">
+          <span class="admin-icon">🛡️</span> Admin Portal
+        </button>
+      </nav>
+    </div>
+  </header>
 
-        <a class="card" href="https://github.com/<your-username>/<project-repo-name>">
-            <h2>Repaired Project</h2>
-            <p>A real project, rewritten so it explains itself.</p>
-        </a>
-    </main>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="badge hero-badge">OpenCode Adoption Course & Sanctuary</span>
+      <h1>Find Your Purr-fect Companion</h1>
+      <p>
+        Every shelter cat deserves a loving, lifelong home. Explore our cats ready for adoption,
+        complete our genuine adopter verification, and give a furry friend a second chance.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-number" id="statAvailable">0</span>
+          <span class="stat-label">Awaiting Homes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statAdopted">0</span>
+          <span class="stat-label">Successfully Adopted</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="statTotal">0</span>
+          <span class="stat-label">Total Rescued Cats</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-container">
+
+    <!-- Cat Catalogue Section -->
+    <section id="catalogue" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Our Shelter Residents</h2>
+          <p class="section-subtitle">Browse through our cats looking for a loving home.</p>
+        </div>
+        <div class="filter-controls">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search by name, breed, or personality...">
+          </div>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Cats</button>
+            <button class="filter-btn" data-filter="available">Available</button>
+            <button class="filter-btn" data-filter="adopted">Adopted</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cats Grid -->
+      <div class="cats-grid" id="catsGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-block about-section">
+      <div class="about-grid">
+        <div class="about-info">
+          <span class="section-badge">Our Mission</span>
+          <h2>Ethical Adoption & Responsible Cat Parenting</h2>
+          <p>
+            Whiskers & Paws Shelter was founded with a singular purpose: to rescue, rehabilitate,
+            and responsibly rehome abandoned and vulnerable cats in our community.
+          </p>
+          <p>
+            As part of our adoption course, we ensure that every prospective parent is prepared for
+            the journey. We thoroughly vet all applications through our Genuineness Questionnaire
+            to guarantee our cats go to safe, committed, and stable environments.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span class="check-circle">✓</span>
+              <div>
+                <strong>100% Medical Cleared</strong>
+                <p>Every cat is vaccinated, dewormed, microchipped, and neutered/spayed.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="check-circle">✓</span>
+              <div>
+                <strong>Verified Adopters Only</strong>
+                <p>Government ID checks and questionnaire reviews prevent impulsive abandonment.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="check-circle">✓</span>
+              <div>
+                <strong>Lifetime Support</strong>
+                <p>We provide complimentary nutritional and behavioral guidance after adoption.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-card-box">
+          <div class="shelter-feature-card">
+            <h3>Shelter Adoption Criteria</h3>
+            <ul>
+              <li>Must be at least 21 years of age.</li>
+              <li>Provide valid government-issued Personal Identification (ID/Passport).</li>
+              <li>Demonstrate financial preparedness for pet care and emergency vet visits.</li>
+              <li>Live in pet-friendly housing with landlord/family consent.</li>
+              <li>Agreement to cat welfare follow-ups by the shelter organizer.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Details of Organiser Section -->
+    <section id="contact" class="section-block contact-section">
+      <div class="section-header center">
+        <span class="section-badge">Get in Touch</span>
+        <h2 class="section-title">Organizer Contact Details</h2>
+        <p class="section-subtitle">Have questions regarding a cat, adoption eligibility, or visiting the shelter?</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div class="contact-method">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Shelter Sanctuary Location</h4>
+              <p>Lot 14, Paws Sanctuary Lane, Pet Haven District</p>
+              <small class="muted">Open for visits: Tue - Sun (10:00 AM - 6:00 PM)</small>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon">👤</div>
+            <div>
+              <h4>Lead Adoption Organiser</h4>
+              <p><strong>Dr. Sarah Jenkins</strong> (Shelter Lead & Animal Behaviorist)</p>
+              <small class="muted">Registered Shelter License: CAT-SHELTER-2026-MY</small>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Direct Telephone</h4>
+              <p>+60 3-8899 4321 / +60 12-345 6789</p>
+              <small class="muted">Emergency Vet Hotlines open 24/7</small>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Official Email</h4>
+              <p><a href="mailto:adoptions@whiskerspaws-shelter.org">adoptions@whiskerspaws-shelter.org</a></p>
+              <small class="muted">Inquiries answered within 24 business hours</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="inquiry-box">
+          <h3>Send Organizer a Message</h3>
+          <form id="organizerContactForm" onsubmit="event.preventDefault(); alert('Thank you! The shelter organizer has received your message and will respond shortly.'); this.reset();">
+            <div class="form-group">
+              <label for="inqName">Your Name</label>
+              <input type="text" id="inqName" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="inqEmail">Your Email</label>
+              <input type="email" id="inqEmail" required placeholder="john@example.com">
+            </div>
+            <div class="form-group">
+              <label for="inqMessage">Message or Cat of Interest</label>
+              <textarea id="inqMessage" rows="4" required placeholder="I am interested in meeting Milo this weekend..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message to Organiser</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Adoption Questionnaire Modal -->
+  <div id="adoptionModal" class="modal-overlay hidden">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Official Adoption Application</span>
+          <h2 id="modalCatTitle">Adopt Cat</h2>
+        </div>
+        <button class="modal-close" id="closeModalBtn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Selected Cat Summary Banner -->
+        <div id="modalCatBanner" class="selected-cat-summary">
+          <!-- Populated by JS -->
+        </div>
+
+        <form id="adoptionForm">
+          <!-- Stepper Navigation -->
+          <div class="stepper-bar">
+            <div class="step-indicator active" id="stepIndicator1">
+              <span class="step-num">1</span>
+              <span class="step-name">Personal ID</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-indicator" id="stepIndicator2">
+              <span class="step-num">2</span>
+              <span class="step-name">Genuineness Test</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-indicator" id="stepIndicator3">
+              <span class="step-num">3</span>
+              <span class="step-name">Declaration</span>
+            </div>
+          </div>
+
+          <!-- STEP 1: Personal Details & ID -->
+          <div class="form-step-pane" id="step1">
+            <h3 class="step-title">Applicant Identification</h3>
+            <p class="step-desc">As required by shelter policy, all adopters must submit a valid Personal ID to maintain accountability and prevent pet abandonment.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adopterFullName">Full Legal Name <span class="req">*</span></label>
+                <input type="text" id="adopterFullName" required placeholder="e.g. Jane Doe">
+              </div>
+              <div class="form-group">
+                <label for="adopterPersonalId">Personal ID / NRIC / Passport No. <span class="req">*</span></label>
+                <input type="text" id="adopterPersonalId" required placeholder="e.g. 960512-10-5432 or A5489201">
+                <small class="helper-text">Stored securely for organizer records.</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adopterEmail">Email Address <span class="req">*</span></label>
+                <input type="email" id="adopterEmail" required placeholder="jane@example.com">
+              </div>
+              <div class="form-group">
+                <label for="adopterPhone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="adopterPhone" required placeholder="+60 12-345 6789">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="adopterAddress">Residential Address <span class="req">*</span></label>
+              <textarea id="adopterAddress" rows="2" required placeholder="Full street address where the cat will reside"></textarea>
+            </div>
+
+            <div class="step-actions right">
+              <button type="button" class="btn btn-primary" id="goToStep2Btn">Next: Genuineness Questionnaire &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Questionnaire to test genuineness -->
+          <div class="form-step-pane hidden" id="step2">
+            <h3 class="step-title">Adoption Readiness & Genuineness Questionnaire</h3>
+            <p class="step-desc">Please answer truthfully. These questions evaluate whether you can provide a safe, permanent, and healthy environment.</p>
+
+            <div class="question-card">
+              <label class="q-label">1. What is your current housing situation? <span class="req">*</span></label>
+              <div class="radio-options">
+                <label class="radio-item">
+                  <input type="radio" name="housingType" value="Own House / Landed Property" required>
+                  <span>Own House (Fully owned / pet friendly)</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="housingType" value="Rented with Landlord Approval">
+                  <span>Rented property (Landlord & management approved pets)</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="housingType" value="Rented without formal permission">
+                  <span>Rented property (Pending landlord permission)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label class="q-label">2. How many hours a day will the cat be left home alone? <span class="req">*</span></label>
+              <div class="radio-options">
+                <label class="radio-item">
+                  <input type="radio" name="hoursAlone" value="0 - 3 hours" required>
+                  <span>0 - 3 hours (Someone is usually home)</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="hoursAlone" value="4 - 8 hours">
+                  <span>4 - 8 hours (Standard work schedule)</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="hoursAlone" value="9+ hours">
+                  <span>9+ hours</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label class="q-label">3. Financial Preparedness for Medical & Vet Emergencies <span class="req">*</span></label>
+              <p class="q-hint">Cat ownership entails routine food, vaccinations, flea prevention, and unexpected illness costs ($500+ / year).</p>
+              <div class="radio-options">
+                <label class="radio-item">
+                  <input type="radio" name="financialReadiness" value="Fully Prepared and Budgeted" required>
+                  <span>Fully prepared with savings set aside for routine & emergency care</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="financialReadiness" value="Somewhat Prepared">
+                  <span>Moderately prepared, will manage on a monthly budget</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="financialReadiness" value="Not Budgeted">
+                  <span>Have not budgeted yet</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <label class="q-label" for="qExperience">4. What prior experience do you have with cats or pets? <span class="req">*</span></label>
+              <textarea id="qExperience" rows="2" required placeholder="Describe any previous or current pets, and how you care for them..."></textarea>
+            </div>
+
+            <div class="question-card">
+              <label class="q-label" for="qCommitment">5. What is your contingency plan if you relocate, change jobs, or face lifestyle shifts? <span class="req">*</span></label>
+              <textarea id="qCommitment" rows="2" required placeholder="Explain how you will guarantee the cat remains a permanent part of your family..."></textarea>
+            </div>
+
+            <div class="step-actions space-between">
+              <button type="button" class="btn btn-secondary" id="backToStep1Btn">&larr; Back</button>
+              <button type="button" class="btn btn-primary" id="goToStep3Btn">Next: Final Review &rarr;</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Declaration & Confirmation -->
+          <div class="form-step-pane hidden" id="step3">
+            <h3 class="step-title">Legal Declaration & Submission</h3>
+            <p class="step-desc">Please review your declaration before finalizing the adoption.</p>
+
+            <div class="review-box" id="reviewSummaryBox">
+              <!-- Summary of applicant & answers dynamically shown -->
+            </div>
+
+            <div class="agreement-box">
+              <label class="checkbox-item">
+                <input type="checkbox" id="agreeTruth" required>
+                <span>I certify that all answers and my Personal ID provided are accurate, truthful, and authentic.</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" id="agreeWelfare" required>
+                <span>I understand that pet abandonment is prohibited. I agree to allow the shelter organizer to follow up on the cat's welfare.</span>
+              </label>
+            </div>
+
+            <div class="step-actions space-between">
+              <button type="button" class="btn btn-secondary" id="backToStep2Btn">&larr; Back</button>
+              <button type="submit" class="btn btn-success" id="submitAdoptionBtn">Confirm & Complete Adoption 🐾</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Portal Modal / Drawer -->
+  <div id="adminModal" class="modal-overlay hidden">
+    <div class="admin-window">
+      <div class="admin-header">
+        <div>
+          <span class="modal-tag admin-tag">Shelter Management</span>
+          <h2>Shelter Organiser Admin Dashboard</h2>
+          <p class="muted">Review adopted cats, applicant personal IDs, and genuine questionnaire submissions.</p>
+        </div>
+        <button class="modal-close" id="closeAdminBtn">&times;</button>
+      </div>
+
+      <div class="admin-stats-bar">
+        <div class="admin-stat-chip">
+          <span class="chip-label">Total Adoptions:</span>
+          <strong id="adminAdoptedCount">0</strong>
+        </div>
+        <div class="admin-stat-chip">
+          <span class="chip-label">Cats in Sanctuary:</span>
+          <strong id="adminTotalCats">0</strong>
+        </div>
+        <button id="resetDataBtn" class="btn btn-small btn-outline-danger" title="Restore initial sample data">
+          ↺ Reset Demo Data
+        </button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="adoptions">Adoption Records & User IDs</button>
+        <button class="admin-tab" data-tab="cats">Shelter Cats Inventory</button>
+      </div>
+
+      <!-- Tab 1: Adoption Records -->
+      <div id="adminTabAdoptions" class="admin-tab-content">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Adoption Date</th>
+                <th>Cat Details</th>
+                <th>Adopter Name</th>
+                <th>Personal ID</th>
+                <th>Contact Info</th>
+                <th>Housing & Hours</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adoptionsTableBody">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+        <div id="noAdoptionsMsg" class="empty-state hidden">
+          <p>No cats have been adopted yet. When an adopter submits an application, their details and ID will appear here.</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Cats Inventory -->
+      <div id="adminTabCats" class="admin-tab-content hidden">
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Cat ID</th>
+                <th>Photo</th>
+                <th>Name & Breed</th>
+                <th>Age / Gender</th>
+                <th>Adoption Status</th>
+                <th>Adopted By (User ID)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="catsTableBody">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Questionnaire Detail Modal (for Admin to view full answers) -->
+  <div id="questionnaireDetailModal" class="modal-overlay hidden">
+    <div class="modal-window small-modal">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Full Applicant Dossier</span>
+          <h3 id="qdApplicantName">Applicant Details</h3>
+        </div>
+        <button class="modal-close" id="closeQdBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="qdContent">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <span class="logo-icon">🐾</span>
+        <strong>Whiskers & Paws Adoption Course Sanctuary</strong>
+        <p>A web-based animal welfare portal. All adoption records and verification IDs are saved locally.</p>
+      </div>
+      <div class="footer-right">
+        <p>&copy; 2026 Whiskers & Paws Shelter. Built for the Cat Adoption Course.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
